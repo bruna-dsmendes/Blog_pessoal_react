@@ -42,6 +42,7 @@ export interface PostagemResumo {
   status: StatusPostagem
   tempoLeitura: number
   publicadoEm: string | null
+  publicarEm: string | null
   atualizadoEm: string | null
   autor: Autor | null
   tags: Tag[]
