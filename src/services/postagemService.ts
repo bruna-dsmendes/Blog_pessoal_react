@@ -92,3 +92,14 @@ export async function desfazerReacao(id: number | string): Promise<Reacao> {
   const { data } = await api.delete<Reacao>(`/postagens/${id}/reagir`)
   return data
 }
+
+/** Só rascunho é agendável. A data precisa estar no futuro. */
+export async function agendar(id: number | string, publicarEm: string): Promise<Postagem> {
+  const { data } = await api.patch<Postagem>(`/postagens/${id}/agendar`, { publicarEm })
+  return data
+}
+
+export async function cancelarAgendamento(id: number | string): Promise<Postagem> {
+  const { data } = await api.delete<Postagem>(`/postagens/${id}/agendar`)
+  return data
+}
