@@ -2,6 +2,7 @@ import { useContext } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { AuthContext } from '../../contexts/AuthContext'
 import { ToastAlerta } from '../../utils/ToastAlerta'
+import BotaoTema from '../ui/BotaoTema'
 
 function Navbar() {
 
@@ -17,7 +18,7 @@ function Navbar() {
   const link = 'hover:text-[#5ea2df] transition-colors duration-200'
 
   return (
-    <header className="flex justify-center w-full py-4 bg-sky-100 text-sky-900 border-b-2 border-[#5ea2df]">
+    <header className="flex justify-center w-full py-4 transition-colors bg-sky-100 text-sky-900 border-b-2 border-[#5ea2df] dark:bg-slate-800 dark:text-slate-100 dark:border-sky-700">
       <div className="container flex items-center justify-between mx-8 text-lg">
 
         <Link to="/" className="text-2xl font-bold">
@@ -30,17 +31,19 @@ function Navbar() {
             </svg>
 
             <div className="flex flex-col justify-center">
-              <span className="text-2xl font-black tracking-tight leading-tight text-slate-800">
+              <span className="text-2xl font-black tracking-tight leading-tight text-slate-800 dark:text-slate-100">
                 Simetria<span className="text-[#5ea2df]">.Dev</span>
               </span>
-              <span className="mt-1 text-xs font-bold leading-none uppercase font-mono tracking-widest text-slate-500">
+              <span className="mt-1 text-xs font-bold leading-none uppercase font-mono tracking-widest text-slate-500 dark:text-slate-400">
                 Estudos &amp; Resumos
               </span>
             </div>
           </div>
         </Link>
 
-        <nav className="flex gap-6 text-sm font-semibold tracking-wide uppercase font-sans text-slate-700">
+        <nav className="flex items-center gap-6 text-sm font-semibold tracking-wide uppercase font-sans text-slate-700 dark:text-slate-300">
+          <BotaoTema />
+
           <Link to="/" className={link}>Feed</Link>
 
           {estaAutenticado ? (

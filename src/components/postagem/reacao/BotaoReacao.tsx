@@ -80,8 +80,8 @@ function BotaoReacao({ postagemId, totalInicial, reagiInicial }: BotaoReacaoProp
       aria-label={reagi ? 'Remover curtida' : 'Curtir artigo'}
       className={`group flex items-center gap-2 px-4 py-2 rounded-full border transition-colors disabled:opacity-60 ${
         reagi
-          ? 'border-rose-200 bg-rose-50 text-rose-600'
-          : 'border-slate-200 text-slate-500 hover:border-rose-200 hover:text-rose-500'
+          ? 'border-rose-200 bg-rose-50 text-rose-600 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-400'
+          : 'border-slate-200 text-slate-500 hover:border-rose-200 hover:text-rose-500 dark:border-slate-700 dark:text-slate-400 dark:hover:border-rose-900 dark:hover:text-rose-400'
       }`}
     >
       <Coracao preenchido={reagi} />

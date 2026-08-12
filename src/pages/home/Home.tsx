@@ -17,9 +17,9 @@ const ARTIGOS_PARA_MOSTRAR_NUMEROS = 10
 
 function Numero({ valor, rotulo }: { valor: string; rotulo: string }) {
   return (
-    <div className="p-6 text-center bg-white border shadow-sm rounded-2xl border-sky-100">
-      <span className="block text-3xl font-black tracking-tight text-slate-800">{valor}</span>
-      <span className="block mt-1 font-mono text-xs font-bold tracking-wider uppercase text-slate-400">
+    <div className="p-6 text-center bg-white border shadow-sm rounded-2xl border-sky-100 dark:bg-slate-800 dark:border-slate-700">
+      <span className="block text-3xl font-black tracking-tight text-slate-800 dark:text-slate-100">{valor}</span>
+      <span className="block mt-1 font-mono text-xs font-bold tracking-wider uppercase text-slate-400 dark:text-slate-500">
         {rotulo}
       </span>
     </div>
@@ -30,27 +30,27 @@ function Destaque({ postagem }: { postagem: PostagemResumo }) {
   return (
     <Link
       to={`/artigo/${postagem.slug}`}
-      className="grid overflow-hidden transition-shadow bg-white border md:grid-cols-2 rounded-2xl border-sky-100 hover:shadow-lg"
+      className="grid overflow-hidden transition-shadow bg-white border md:grid-cols-2 rounded-2xl border-sky-100 hover:shadow-lg animate-subir dark:bg-slate-800 dark:border-slate-700 dark:hover:shadow-slate-900/50"
     >
       {postagem.capaUrl ? (
         <img src={postagem.capaUrl} alt="" className="object-cover w-full h-full min-h-56" />
       ) : (
-        <div className="min-h-56 bg-gradient-to-br from-sky-100 to-sky-200" />
+        <div className="min-h-56 bg-gradient-to-br from-sky-100 to-sky-200 dark:from-slate-700 dark:to-slate-800" />
       )}
 
       <div className="flex flex-col justify-center gap-3 p-8">
-        <span className="font-mono text-xs font-bold tracking-wider uppercase text-sky-600">
+        <span className="font-mono text-xs font-bold tracking-wider uppercase text-sky-600 dark:text-sky-400">
           Último publicado
         </span>
 
-        <h2 className="text-2xl font-black leading-tight text-slate-800">{postagem.titulo}</h2>
+        <h2 className="text-2xl font-black leading-tight text-slate-800 dark:text-slate-100">{postagem.titulo}</h2>
 
         {postagem.subtitulo && (
-          <p className="text-slate-500 line-clamp-3">{postagem.subtitulo}</p>
+          <p className="text-slate-500 line-clamp-3 dark:text-slate-400">{postagem.subtitulo}</p>
         )}
 
-        <div className="flex items-center gap-2 mt-2 text-sm text-slate-400">
-          <span className="font-semibold text-slate-600">{postagem.autor?.nome}</span>
+        <div className="flex items-center gap-2 mt-2 text-sm text-slate-400 dark:text-slate-500">
+          <span className="font-semibold text-slate-600 dark:text-slate-300">{postagem.autor?.nome}</span>
           <span>· {postagem.tempoLeitura} min de leitura</span>
         </div>
       </div>
@@ -85,15 +85,15 @@ function Home() {
 
   return (
     <>
-      <section className="pb-16 border-b bg-sky-100 border-sky-200">
+      <section className="pb-16 border-b transition-colors bg-sky-100 border-sky-200 dark:bg-slate-800 dark:border-slate-700">
         <div className="container px-8 py-16 mx-auto">
-          <h1 className="text-6xl font-black leading-none tracking-tight md:text-7xl">
-            <span className="bg-gradient-to-r from-slate-800 via-[#5ea2df] to-sky-600 bg-clip-text text-transparent">
+          <h1 className="text-6xl font-black leading-none tracking-tight md:text-7xl animate-surgir">
+            <span className="bg-gradient-to-r from-slate-800 via-[#5ea2df] to-sky-600 dark:from-slate-100 dark:via-sky-400 dark:to-sky-300 bg-clip-text text-transparent">
               Simetria Dev
             </span>
           </h1>
 
-          <p className="max-w-xl mt-6 text-xl font-medium leading-relaxed text-slate-600">
+          <p className="max-w-xl mt-6 text-xl font-medium leading-relaxed text-slate-600 dark:text-slate-300">
             O espaço para simplificar conteúdos extensos e organizar nossa jornada tech em grupo.
             Faça o seu
             <span className="text-[#5ea2df] font-mono font-bold"> &lt;registro de aprendizado/&gt;</span>.
@@ -105,7 +105,7 @@ function Home() {
                 <Link
                   key={tag.id}
                   to={`/tag/${tag.slug}`}
-                  className="px-3 py-1.5 text-sm font-semibold transition-colors bg-white border rounded-full border-sky-200 text-sky-800 hover:bg-sky-50"
+                  className="px-3 py-1.5 text-sm font-semibold transition-colors bg-white border rounded-full border-sky-200 text-sky-800 hover:bg-sky-50 dark:bg-slate-700 dark:border-slate-600 dark:text-sky-300 dark:hover:bg-slate-600"
                 >
                   {tag.nome}
                 </Link>
@@ -132,7 +132,7 @@ function Home() {
             <RiseLoader color="#5ea2df" size={24} />
           </div>
         ) : postagens.length === 0 ? (
-          <p className="my-16 text-center text-slate-500">
+          <p className="my-16 text-center text-slate-500 dark:text-slate-400">
             Nenhum artigo publicado ainda. Que tal ser a primeira pessoa?
           </p>
         ) : (
@@ -141,7 +141,7 @@ function Home() {
 
             {demais.length > 0 && (
               <>
-                <h2 className="mt-16 mb-6 text-xl font-bold text-slate-800">Publicados recentemente</h2>
+                <h2 className="mt-16 mb-6 text-xl font-bold text-slate-800 dark:text-slate-100">Publicados recentemente</h2>
 
                 <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
                   {demais.map((postagem) => (

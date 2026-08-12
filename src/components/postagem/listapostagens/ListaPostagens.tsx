@@ -56,7 +56,7 @@ function ListaPostagens({ slugTag, username }: ListaPostagensProps) {
   return (
     <section className="container mx-auto px-8 my-8">
       {postagens.length === 0 ? (
-        <p className="my-16 text-center text-slate-500">
+        <p className="my-16 text-center text-slate-500 dark:text-slate-400">
           Nenhuma postagem publicada por aqui ainda.
         </p>
       ) : (
@@ -72,19 +72,19 @@ function ListaPostagens({ slugTag, username }: ListaPostagensProps) {
           <button
             onClick={() => setNumero((n) => n - 1)}
             disabled={pagina.primeira || isLoading}
-            className="px-4 py-2 text-sm font-semibold transition-colors rounded text-sky-800 bg-sky-100 hover:bg-sky-200 disabled:opacity-40"
+            className="px-4 py-2 text-sm font-semibold transition-colors rounded text-sky-800 bg-sky-100 hover:bg-sky-200 disabled:opacity-40 dark:bg-slate-700 dark:text-sky-300 dark:hover:bg-slate-600"
           >
             Anterior
           </button>
 
-          <span className="text-sm text-slate-500">
+          <span className="text-sm text-slate-500 dark:text-slate-400">
             Página {pagina.pagina + 1} de {pagina.totalPaginas}
           </span>
 
           <button
             onClick={() => setNumero((n) => n + 1)}
             disabled={pagina.ultima || isLoading}
-            className="px-4 py-2 text-sm font-semibold transition-colors rounded text-sky-800 bg-sky-100 hover:bg-sky-200 disabled:opacity-40"
+            className="px-4 py-2 text-sm font-semibold transition-colors rounded text-sky-800 bg-sky-100 hover:bg-sky-200 disabled:opacity-40 dark:bg-slate-700 dark:text-sky-300 dark:hover:bg-slate-600"
           >
             Próxima
           </button>

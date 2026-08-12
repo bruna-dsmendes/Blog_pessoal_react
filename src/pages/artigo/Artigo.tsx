@@ -45,26 +45,26 @@ function Artigo() {
     : 'Não publicado'
 
   return (
-    <article className="max-w-3xl px-6 mx-auto my-12">
+    <article className="max-w-3xl px-6 mx-auto my-12 animate-surgir">
 
       {postagem.status !== 'PUBLICADO' && (
-        <p className="px-4 py-2 mb-6 text-sm font-semibold rounded bg-amber-100 text-amber-800">
+        <p className="px-4 py-2 mb-6 text-sm font-semibold rounded bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">
           Este artigo está como {postagem.status.toLowerCase()} e não aparece no feed público.
         </p>
       )}
 
-      <h1 className="text-4xl font-black leading-tight text-slate-800">{postagem.titulo}</h1>
+      <h1 className="text-4xl font-black leading-tight text-slate-800 dark:text-slate-100">{postagem.titulo}</h1>
 
       {postagem.subtitulo && (
-        <p className="mt-3 text-xl text-slate-500">{postagem.subtitulo}</p>
+        <p className="mt-3 text-xl text-slate-500 dark:text-slate-400">{postagem.subtitulo}</p>
       )}
 
-      <div className="flex flex-wrap items-center gap-2 mt-6 text-sm text-slate-400">
+      <div className="flex flex-wrap items-center gap-2 mt-6 text-sm text-slate-400 dark:text-slate-500">
         {postagem.autor?.foto && (
           <img src={postagem.autor.foto} alt="" className="object-cover rounded-full w-9 h-9" />
         )}
         {postagem.autor && (
-          <Link to={`/autor/${postagem.autor.username}`} className="font-semibold text-slate-600 hover:text-sky-600">
+          <Link to={`/autor/${postagem.autor.username}`} className="font-semibold text-slate-600 hover:text-sky-600 dark:text-slate-300 dark:hover:text-sky-400">
             {postagem.autor.nome}
           </Link>
         )}
@@ -94,13 +94,13 @@ function Artigo() {
         <ReactMarkdown remarkPlugins={[remarkGfm]}>{postagem.conteudo}</ReactMarkdown>
       </div>
 
-      <div className="flex items-center gap-4 pt-8 mt-12 border-t border-sky-100">
+      <div className="flex items-center gap-4 pt-8 mt-12 border-t border-sky-100 dark:border-slate-700">
         <BotaoReacao
           postagemId={postagem.id}
           totalInicial={postagem.reacoes}
           reagiInicial={postagem.reagi}
         />
-        <span className="text-sm text-slate-400">
+        <span className="text-sm text-slate-400 dark:text-slate-500">
           {postagem.reacoes === 1 ? 'pessoa curtiu' : 'pessoas curtiram'}
         </span>
       </div>
@@ -111,7 +111,7 @@ function Artigo() {
             <Link
               key={tag.id}
               to={`/tag/${tag.slug}`}
-              className="px-3 py-1 text-sm font-medium rounded-full bg-sky-50 text-sky-700 hover:bg-sky-100"
+              className="px-3 py-1 text-sm font-medium rounded-full bg-sky-50 text-sky-700 hover:bg-sky-100 dark:bg-sky-900/40 dark:text-sky-300 dark:hover:bg-sky-900/70"
             >
               {tag.nome}
             </Link>
