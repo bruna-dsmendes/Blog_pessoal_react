@@ -1,4 +1,50 @@
 @import "tailwindcss";
 
-/* Estiliza o markdown renderizado nos artigos e nas páginas legais. */
 @plugin "@tailwindcss/typography";
+
+/*
+ * No Tailwind 4 a configuração vive aqui, não em tailwind.config.
+ * Esta linha é o que faz as variantes dark: responderem à classe no <html>,
+ * em vez de seguirem a preferência do sistema sem escolha da pessoa.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --animate-surgir: surgir 0.5s ease-out;
+  --animate-subir: subir 0.6s ease-out;
+
+  @keyframes surgir {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  @keyframes subir {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: none; }
+  }
+}
+
+/* Respeita quem pediu menos movimento no sistema. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-white text-slate-800 transition-colors duration-200;
+}
+
+.dark body {
+  @apply bg-slate-900 text-slate-200;
+}
