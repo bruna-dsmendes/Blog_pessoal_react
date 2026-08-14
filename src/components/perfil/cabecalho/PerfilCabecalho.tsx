@@ -21,8 +21,8 @@ function iniciais(nome: string) {
 function Estatistica({ valor, rotulo }: { valor: string; rotulo: string }) {
   return (
     <div className="text-center">
-      <span className="block text-2xl font-black tracking-tight text-slate-800">{valor}</span>
-      <span className="text-xs font-bold tracking-wider uppercase text-slate-400">{rotulo}</span>
+      <span className="block text-2xl font-black tracking-tight text-slate-800 dark:text-slate-100">{valor}</span>
+      <span className="text-xs font-bold tracking-wider uppercase text-slate-400 dark:text-slate-500">{rotulo}</span>
     </div>
   )
 }
@@ -38,8 +38,8 @@ function PerfilCabecalho({ perfil, acoes }: PerfilCabecalhoProps) {
   const tempo = horas > 0 ? `${horas}h ${restante}min` : `${perfil.minutosEscritos}min`
 
   return (
-    <header className="border-b bg-gradient-to-b from-sky-50 to-white border-sky-100">
-      <div className="container flex flex-col gap-6 px-8 py-12 mx-auto md:flex-row md:items-start">
+    <header className="border-b transition-colors bg-gradient-to-b from-sky-50 to-white border-sky-100 dark:from-slate-800 dark:to-slate-900 dark:border-slate-700">
+      <div className="container flex flex-col gap-6 px-4 py-8 mx-auto sm:px-6 md:flex-row md:items-start md:py-12">
 
         {perfil.foto ? (
           <img
@@ -54,11 +54,11 @@ function PerfilCabecalho({ perfil, acoes }: PerfilCabecalhoProps) {
         )}
 
         <div className="flex-1 min-w-0">
-          <h1 className="text-3xl font-black tracking-tight text-slate-800">{perfil.nome}</h1>
+          <h1 className="text-2xl font-black tracking-tight sm:text-3xl text-slate-800 dark:text-slate-100">{perfil.nome}</h1>
           <p className="font-mono text-sm text-sky-600">@{perfil.username}</p>
 
           {perfil.bio && (
-            <p className="max-w-xl mt-4 leading-relaxed text-slate-600">{perfil.bio}</p>
+            <p className="max-w-xl mt-4 leading-relaxed text-slate-600 dark:text-slate-300">{perfil.bio}</p>
           )}
 
           {perfil.links.length > 0 && (
@@ -69,7 +69,7 @@ function PerfilCabecalho({ perfil, acoes }: PerfilCabecalhoProps) {
                   href={link.url}
                   target="_blank"
                   rel="noreferrer me"
-                  className="text-slate-600 hover:text-sky-600"
+                  className="text-slate-600 hover:text-sky-600 dark:text-slate-300 dark:hover:text-sky-400"
                 >
                   {ROTULO_DO_LINK[link.tipo]} ↗
                 </a>
@@ -79,14 +79,14 @@ function PerfilCabecalho({ perfil, acoes }: PerfilCabecalhoProps) {
 
           {perfil.tagsMaisUsadas.length > 0 && (
             <div className="flex flex-wrap items-center gap-2 mt-5">
-              <span className="text-xs font-bold tracking-wider uppercase text-slate-400">
+              <span className="text-xs font-bold tracking-wider uppercase text-slate-400 dark:text-slate-500">
                 Escreve sobre
               </span>
               {perfil.tagsMaisUsadas.map((tag) => (
                 <Link
                   key={tag.id}
                   to={`/tag/${tag.slug}`}
-                  className="px-3 py-1 text-sm font-medium rounded-full bg-white border border-sky-100 text-sky-700 hover:bg-sky-50"
+                  className="px-3 py-1 text-sm font-medium rounded-full bg-white border border-sky-100 text-sky-700 hover:bg-sky-50 dark:bg-slate-800 dark:border-slate-700 dark:text-sky-300"
                 >
                   {tag.nome}
                 </Link>
@@ -97,7 +97,7 @@ function PerfilCabecalho({ perfil, acoes }: PerfilCabecalhoProps) {
           {acoes && <div className="flex flex-wrap gap-3 mt-6">{acoes}</div>}
         </div>
 
-        <div className="flex gap-8 px-6 py-4 bg-white border shadow-sm rounded-2xl border-sky-100 md:self-center">
+        <div className="flex justify-around gap-8 px-6 py-4 bg-white border shadow-sm rounded-2xl border-sky-100 md:justify-start md:self-center dark:bg-slate-800 dark:border-slate-700">
           <Estatistica valor={String(perfil.artigosPublicados)} rotulo="artigos" />
           <Estatistica valor={tempo} rotulo="de leitura" />
         </div>

@@ -30,10 +30,10 @@ function EsqueciASenha() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[calc(100vh-180px)]">
 
-      <div className="flex items-center justify-center px-6 py-16">
+      <div className="flex items-center justify-center px-4 py-10 sm:px-6 md:py-16">
         {enviado ? (
           <div className="w-full max-w-sm">
-            <h1 className="text-3xl font-black tracking-tight text-slate-800">Confira seu e-mail</h1>
+            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-800 dark:text-slate-100">Confira seu e-mail</h1>
 
             <p className="mt-4 leading-relaxed text-slate-600">
               Se existir uma conta com <strong>{email}</strong>, o link para criar uma
@@ -58,18 +58,18 @@ function EsqueciASenha() {
         ) : (
           <form className="flex flex-col w-full max-w-sm gap-5" onSubmit={solicitar}>
             <div>
-              <h1 className="text-4xl font-black tracking-tight text-slate-800">Esqueci a senha</h1>
-              <p className="mt-2 text-slate-500">
+              <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-800 dark:text-slate-100">Esqueci a senha</h1>
+              <p className="mt-2 text-slate-500 dark:text-slate-400">
                 Informe o e-mail da conta e enviaremos um link para criar uma nova.
               </p>
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="usuario" className="text-sm font-semibold text-slate-700">E-mail</label>
+              <label htmlFor="usuario" className="text-sm font-semibold text-slate-700 dark:text-slate-300">E-mail</label>
               <input
                 id="usuario" type="email" required autoComplete="email"
                 placeholder="voce@email.com"
-                className="p-2.5 border-2 rounded outline-none border-sky-200 focus:border-[#5ea2df] transition-colors"
+                className="p-2.5 border-2 rounded outline-none border-sky-200 focus:border-[#5ea2df] dark:bg-slate-800 dark:border-slate-700 dark:text-slate-100 transition-colors"
                 value={email} onChange={(e) => setEmail(e.target.value)}
               />
             </div>

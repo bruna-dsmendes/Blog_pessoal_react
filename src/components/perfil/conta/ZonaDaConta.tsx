@@ -48,14 +48,14 @@ function ZonaDaConta() {
   }
 
   return (
-    <section className="max-w-xl px-6 mx-auto mb-16">
-      <h2 className="mb-4 text-lg font-bold text-slate-800">Seus dados</h2>
+    <section className="max-w-xl px-4 mx-auto mb-12 sm:px-6 md:mb-16">
+      <h2 className="mb-4 text-lg font-bold text-slate-800 dark:text-slate-100">Seus dados</h2>
 
-      <div className="flex flex-col gap-4 p-5 border rounded-xl border-sky-100">
+      <div className="flex flex-col gap-4 p-5 border rounded-xl border-sky-100 dark:border-slate-700">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="font-semibold text-slate-700">Baixar meus dados</p>
-            <p className="text-sm text-slate-500">
+            <p className="font-semibold text-slate-700 dark:text-slate-200">Baixar meus dados</p>
+            <p className="text-sm text-slate-500 dark:text-slate-400">
               Um arquivo com seu cadastro, artigos e rascunhos.
             </p>
           </div>
@@ -128,7 +128,7 @@ function ZonaDaConta() {
               />
             </label>
 
-            <div className="flex gap-3">
+            <div className="flex flex-wrap gap-3">
               <button
                 type="button"
                 onClick={() => { setConfirmando(false); setSenha('') }}

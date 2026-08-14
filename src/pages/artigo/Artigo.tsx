@@ -45,7 +45,7 @@ function Artigo() {
     : 'Não publicado'
 
   return (
-    <article className="max-w-3xl px-6 mx-auto my-12 animate-surgir">
+    <article className="max-w-3xl px-4 mx-auto my-8 sm:px-6 md:my-12 animate-surgir">
 
       {postagem.status !== 'PUBLICADO' && (
         <p className="px-4 py-2 mb-6 text-sm font-semibold rounded bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">

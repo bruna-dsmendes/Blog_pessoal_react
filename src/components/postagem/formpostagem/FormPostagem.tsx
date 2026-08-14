@@ -100,12 +100,12 @@ function FormPostagem() {
     }
   }
 
-  const rotuloCampo = 'text-sm font-semibold text-slate-700'
-  const campo = 'border-2 border-sky-200 rounded p-2 outline-none focus:border-sky-400 transition-colors'
+  const rotuloCampo = 'text-sm font-semibold text-slate-700 dark:text-slate-300'
+  const campo = 'border-2 border-sky-200 rounded p-2 outline-none focus:border-sky-400 transition-colors dark:bg-slate-800 dark:border-slate-700 dark:text-slate-100 dark:focus:border-sky-600'
 
   return (
-    <div className="max-w-3xl px-6 mx-auto my-10">
-      <h1 className="mb-8 text-3xl font-black text-slate-800">
+    <div className="max-w-3xl px-4 mx-auto my-8 sm:px-6 md:my-10">
+      <h1 className="mb-8 text-2xl font-black sm:text-3xl text-slate-800 dark:text-slate-100">
         {editando ? 'Editar postagem' : 'Nova postagem'}
       </h1>
 
@@ -188,7 +188,7 @@ function FormPostagem() {
           </div>
 
           {preview ? (
-            <div className="p-4 border-2 rounded border-sky-100 min-h-80 prose prose-sm prose-slate max-w-none">
+            <div className="p-4 border-2 rounded border-sky-100 min-h-80 prose prose-sm prose-slate dark:prose-invert max-w-none dark:border-slate-700">
               <ReactMarkdown remarkPlugins={[remarkGfm]}>
                 {conteudo || '_Nada escrito ainda._'}
               </ReactMarkdown>
@@ -203,10 +203,10 @@ function FormPostagem() {
           )}
         </div>
 
-        <div className="flex gap-4 mt-2">
+        <div className="flex flex-col gap-3 mt-2 sm:flex-row sm:gap-4">
           <button
             type="button" onClick={() => navigate('/minhas-postagens')}
-            className="px-6 py-2 font-semibold rounded text-slate-600 bg-slate-100 hover:bg-slate-200"
+            className="px-6 py-2 font-semibold rounded text-slate-600 bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:text-slate-200 dark:hover:bg-slate-600"
           >
             Cancelar
           </button>

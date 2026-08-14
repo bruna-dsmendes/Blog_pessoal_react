@@ -9,7 +9,7 @@ interface PaginaLegalProps {
 /** Renderiza o documento em markdown, que fica em conteudo/ e é editado direto. */
 function PaginaLegal({ conteudo }: PaginaLegalProps) {
   return (
-    <article className="max-w-3xl px-6 py-12 mx-auto">
+    <article className="max-w-3xl px-4 py-8 mx-auto sm:px-6 md:py-12">
       <div className="prose prose-slate max-w-none prose-headings:font-black prose-h1:text-4xl prose-h1:tracking-tight prose-table:text-sm prose-a:text-sky-600">
         <ReactMarkdown remarkPlugins={[remarkGfm]}>{conteudo}</ReactMarkdown>
       </div>

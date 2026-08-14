@@ -83,13 +83,13 @@ function FormPerfil() {
     setLinks(links.map((link, i) => (i === indice ? { ...link, url } : link)))
   }
 
-  const campo = 'border-2 border-sky-200 rounded p-2 outline-none focus:border-sky-400 transition-colors'
-  const rotulo = 'text-sm font-semibold text-slate-700'
+  const campo = 'border-2 border-sky-200 rounded p-2 outline-none focus:border-sky-400 transition-colors dark:bg-slate-800 dark:border-slate-700 dark:text-slate-100 dark:focus:border-sky-600'
+  const rotulo = 'text-sm font-semibold text-slate-700 dark:text-slate-300'
 
   return (
     <>
-    <div className="max-w-xl px-6 mx-auto my-10">
-      <h1 className="mb-8 text-3xl font-black text-slate-800">Editar perfil</h1>
+    <div className="max-w-xl px-4 mx-auto my-8 sm:px-6 md:my-10">
+      <h1 className="mb-8 text-2xl font-black sm:text-3xl text-slate-800 dark:text-slate-100">Editar perfil</h1>
 
       <form className="flex flex-col gap-5" onSubmit={salvar}>
 
@@ -195,9 +195,9 @@ function FormPerfil() {
             value={confirmarSenha} onChange={(e) => setConfirmarSenha(e.target.value)} />
         </fieldset>
 
-        <div className="flex gap-4">
+        <div className="flex flex-col gap-3 sm:flex-row sm:gap-4">
           <button type="button" onClick={() => navigate('/perfil')}
-            className="px-6 py-2 font-semibold rounded text-slate-600 bg-slate-100 hover:bg-slate-200">
+            className="px-6 py-2 font-semibold rounded text-slate-600 bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:text-slate-200 dark:hover:bg-slate-600">
             Cancelar
           </button>
 

@@ -44,16 +44,16 @@ function RedefinirSenha() {
 
   const campo = (temErro: boolean) =>
     `p-2.5 border-2 rounded outline-none transition-colors ${
-      temErro ? 'border-red-400 focus:border-red-500' : 'border-sky-200 focus:border-[#5ea2df]'
+      temErro ? 'border-red-400 focus:border-red-500' : 'border-sky-200 focus:border-[#5ea2df] dark:bg-slate-800 dark:border-slate-700 dark:text-slate-100'
     }`
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[calc(100vh-180px)]">
 
-      <div className="flex items-center justify-center px-6 py-16">
+      <div className="flex items-center justify-center px-4 py-10 sm:px-6 md:py-16">
         {token === '' ? (
           <div className="w-full max-w-sm">
-            <h1 className="text-3xl font-black tracking-tight text-slate-800">Link inválido</h1>
+            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-800 dark:text-slate-100">Link inválido</h1>
             <p className="mt-4 text-slate-600">
               Esse endereço não tem um token de redefinição. Peça um link novo.
             </p>
@@ -67,14 +67,14 @@ function RedefinirSenha() {
         ) : (
           <form className="flex flex-col w-full max-w-sm gap-5" onSubmit={salvar}>
             <div>
-              <h1 className="text-4xl font-black tracking-tight text-slate-800">Nova senha</h1>
-              <p className="mt-2 text-slate-500">
+              <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-800 dark:text-slate-100">Nova senha</h1>
+              <p className="mt-2 text-slate-500 dark:text-slate-400">
                 Ao salvar, as sessões abertas nesta conta serão encerradas.
               </p>
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="senha" className="text-sm font-semibold text-slate-700">Nova senha</label>
+              <label htmlFor="senha" className="text-sm font-semibold text-slate-700 dark:text-slate-300">Nova senha</label>
               <input
                 id="senha" type="password" required autoComplete="new-password"
                 minLength={TAMANHO_MINIMO}
@@ -90,7 +90,7 @@ function RedefinirSenha() {
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="confirmar" className="text-sm font-semibold text-slate-700">
+              <label htmlFor="confirmar" className="text-sm font-semibold text-slate-700 dark:text-slate-300">
                 Confirmar senha
               </label>
               <input
