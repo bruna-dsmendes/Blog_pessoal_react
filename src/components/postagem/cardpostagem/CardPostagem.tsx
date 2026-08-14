@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { Clock } from '@phosphor-icons/react'
 import type { PostagemResumo } from '../../../models/Postagem'
 
 const ROTULO_STATUS: Record<string, string> = {
@@ -9,66 +10,98 @@ const ROTULO_STATUS: Record<string, string> = {
 function formatarData(data: string | null) {
   if (!data) return null
 
-  return new Intl.DateTimeFormat('pt-BR', { dateStyle: 'medium' }).format(new Date(data))
+  return new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'short' })
+    .format(new Date(data))
 }
 
+function iniciais(nome: string) {
+  return nome.split(' ').filter(Boolean).slice(0, 2).map((p) => p[0]?.toUpperCase()).join('')
+}
+
+/**
+ * Card horizontal: capa à direita, texto à esquerda.
+ *
+ * A grade de três colunas anterior obrigava títulos a caberem em espaço
+ * estreito. Em lista, o título respira e a leitura fica mais rápida.
+ */
 function CardPostagem({ postagem }: { postagem: PostagemResumo }) {
 
   const data = formatarData(postagem.publicadoEm ?? postagem.atualizadoEm)
   const rotulo = ROTULO_STATUS[postagem.status]
 
   return (
-    <article className="flex flex-col justify-between overflow-hidden transition-all bg-white border rounded-2xl border-sky-100 hover:shadow-md hover:-translate-y-0.5 animate-subir dark:bg-slate-800 dark:border-slate-700 dark:hover:shadow-slate-900/50">
+    <article className="transition-colors bg-white border rounded-xl border-sky-100 hover:border-sky-300 animate-subir dark:bg-slate-800 dark:border-slate-700 dark:hover:border-sky-700">
+      <div className="flex flex-col-reverse gap-4 p-4 sm:flex-row sm:gap-5 sm:p-5">
 
-      <Link to={`/artigo/${postagem.slug}`} className="flex flex-col">
-        {postagem.capaUrl && (
-          <img src={postagem.capaUrl} alt="" className="object-cover w-full h-40" />
-        )}
+        <div className="flex-1 min-w-0">
+          <div className="flex flex-wrap items-center gap-2 mb-3 text-xs text-slate-500 dark:text-slate-400">
+            {postagem.autor?.foto ? (
+              <img src={postagem.autor.foto} alt="" className="object-cover rounded-full w-7 h-7" />
+            ) : (
+              <span className="flex items-center justify-center text-xs font-bold text-white rounded-full w-7 h-7 bg-sky-400">
+                {iniciais(postagem.autor?.nome ?? '?')}
+              </span>
+            )}
 
-        <div className="flex flex-col gap-2 p-5">
-          {rotulo && (
-            <span className="self-start px-2 py-0.5 text-xs font-bold uppercase rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">
-              {rotulo}
-            </span>
-          )}
+            {postagem.autor ? (
+              <Link
+                to={`/autor/${postagem.autor.username}`}
+                className="font-semibold text-slate-700 hover:text-sky-600 dark:text-slate-200 dark:hover:text-sky-400"
+              >
+                {postagem.autor.nome}
+              </Link>
+            ) : (
+              <span className="font-semibold text-slate-700 dark:text-slate-200">Autor removido</span>
+            )}
 
-          <h3 className="text-lg font-bold leading-snug text-slate-800 dark:text-slate-100">{postagem.titulo}</h3>
+            {data && <span>· {data}</span>}
 
-          {postagem.subtitulo && (
-            <p className="text-sm text-slate-500 line-clamp-2 dark:text-slate-400">{postagem.subtitulo}</p>
-          )}
-        </div>
-      </Link>
+            {rotulo && (
+              <span className="px-2 py-0.5 text-xs font-bold uppercase rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">
+                {rotulo}
+              </span>
+            )}
+          </div>
 
-      <div className="flex flex-col gap-3 px-5 pb-5">
-        {postagem.tags.length > 0 && (
-          <div className="flex flex-wrap gap-2">
+          <Link to={`/artigo/${postagem.slug}`} className="block group">
+            <h3 className="text-lg font-bold leading-snug transition-colors sm:text-xl text-slate-800 group-hover:text-sky-600 dark:text-slate-100 dark:group-hover:text-sky-400">
+              {postagem.titulo}
+            </h3>
+
+            {postagem.subtitulo && (
+              <p className="mt-1 text-sm text-slate-500 line-clamp-2 dark:text-slate-400">
+                {postagem.subtitulo}
+              </p>
+            )}
+          </Link>
+
+          <div className="flex flex-wrap items-center gap-2 mt-4">
             {postagem.tags.map((tag) => (
               <Link
                 key={tag.id}
                 to={`/tag/${tag.slug}`}
-                className="px-2 py-0.5 text-xs font-medium rounded-full bg-sky-50 text-sky-700 hover:bg-sky-100 dark:bg-sky-900/40 dark:text-sky-300 dark:hover:bg-sky-900/70"
+                className="px-2 py-1 text-xs font-medium transition-colors rounded text-slate-500 hover:bg-sky-50 hover:text-sky-700 dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-sky-300"
               >
-                {tag.nome}
+                #{tag.slug}
               </Link>
             ))}
-          </div>
-        )}
 
-        <div className="flex items-center gap-2 text-xs text-slate-400 dark:text-slate-500">
-          {postagem.autor?.foto && (
-            <img src={postagem.autor.foto} alt="" className="object-cover w-6 h-6 rounded-full" />
-          )}
-          {postagem.autor ? (
-            <Link to={`/autor/${postagem.autor.username}`} className="font-semibold text-slate-600 hover:text-sky-600 dark:text-slate-300 dark:hover:text-sky-400">
-              {postagem.autor.nome}
-            </Link>
-          ) : (
-            <span className="font-semibold text-slate-600 dark:text-slate-300">Autor removido</span>
-          )}
-          {data && <span>· {data}</span>}
-          <span>· {postagem.tempoLeitura} min de leitura</span>
+            <span className="flex items-center gap-1 ml-auto text-xs text-slate-400 dark:text-slate-500">
+              <Clock size={14} weight="bold" />
+              {postagem.tempoLeitura} min
+            </span>
+          </div>
         </div>
+
+        {postagem.capaUrl && (
+          <Link to={`/artigo/${postagem.slug}`} className="shrink-0">
+            <img
+              src={postagem.capaUrl}
+              alt=""
+              className="object-cover w-full h-40 rounded-lg sm:w-32 sm:h-24 md:w-40 md:h-28"
+            />
+          </Link>
+        )}
       </div>
     </article>
   )

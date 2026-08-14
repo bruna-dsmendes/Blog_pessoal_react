@@ -44,22 +44,22 @@ function Login() {
 
   const campo = (temErro: boolean) =>
     `border-2 rounded p-2.5 outline-none transition-colors ${
-      temErro ? 'border-red-400 focus:border-red-500' : 'border-sky-200 focus:border-[#5ea2df]'
+      temErro ? 'border-red-400 focus:border-red-500' : 'border-sky-200 focus:border-[#5ea2df] dark:bg-slate-800 dark:border-slate-700 dark:text-slate-100'
     }`;
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[calc(100vh-180px)]">
 
-      <div className="flex items-center justify-center px-6 py-16">
+      <div className="flex items-center justify-center px-4 py-10 sm:px-6 md:py-16">
         <form className="flex flex-col w-full max-w-sm gap-5" onSubmit={handleSubmit(onSubmit)}>
 
           <div>
-            <h1 className="text-4xl font-black tracking-tight text-slate-800">Entrar</h1>
-            <p className="mt-2 text-slate-500">Bom te ver de novo.</p>
+            <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-800 dark:text-slate-100">Entrar</h1>
+            <p className="mt-2 text-slate-500 dark:text-slate-400">Bom te ver de novo.</p>
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="usuario" className="text-sm font-semibold text-slate-700">E-mail</label>
+            <label htmlFor="usuario" className="text-sm font-semibold text-slate-700 dark:text-slate-300">E-mail</label>
             <input
               type="email"
               id="usuario"
@@ -74,7 +74,7 @@ function Login() {
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="senha" className="text-sm font-semibold text-slate-700">Senha</label>
+            <label htmlFor="senha" className="text-sm font-semibold text-slate-700 dark:text-slate-300">Senha</label>
             <input
               type="password"
               id="senha"
@@ -102,7 +102,7 @@ function Login() {
             </Link>
           </p>
 
-          <p className="text-sm text-center text-slate-500">
+          <p className="text-sm text-center text-slate-500 dark:text-slate-400">
             Ainda não tem uma conta?{' '}
             <Link to="/cadastro" className="font-bold text-sky-600 hover:underline">
               Cadastre-se

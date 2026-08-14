@@ -1,5 +1,6 @@
-import { useContext } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useContext, useEffect, useState } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { List, X } from '@phosphor-icons/react'
 import { AuthContext } from '../../contexts/AuthContext'
 import { ToastAlerta } from '../../utils/ToastAlerta'
 import BotaoTema from '../ui/BotaoTema'
@@ -7,7 +8,19 @@ import BotaoTema from '../ui/BotaoTema'
 function Navbar() {
 
   const navigate = useNavigate()
+  const { pathname } = useLocation()
   const { estaAutenticado, handleLogout } = useContext(AuthContext)
+
+  const [aberto, setAberto] = useState(false)
+
+  // Navegar fecha o menu: sem isso ele fica aberto sobre a tela nova.
+  useEffect(() => { setAberto(false) }, [pathname])
+
+  // Trava a rolagem do fundo enquanto o menu ocupa a tela.
+  useEffect(() => {
+    document.body.style.overflow = aberto ? 'hidden' : ''
+    return () => { document.body.style.overflow = '' }
+  }, [aberto])
 
   async function sair() {
     await handleLogout()
@@ -15,50 +28,77 @@ function Navbar() {
     navigate('/')
   }
 
-  const link = 'hover:text-[#5ea2df] transition-colors duration-200'
+  const link = 'transition-colors hover:text-[#5ea2df]'
+
+  const itens = (
+    <>
+      <Link to="/" className={link}>Feed</Link>
+
+      {estaAutenticado ? (
+        <>
+          <Link to="/minhas-postagens" className={link}>Minhas postagens</Link>
+          <Link to="/perfil" className={link}>Perfil</Link>
+          <button
+            onClick={sair}
+            className="font-bold text-left uppercase transition-colors hover:text-red-500"
+          >
+            Sair
+          </button>
+        </>
+      ) : (
+        <Link to="/login" className={link}>Entrar</Link>
+      )}
+    </>
+  )
 
   return (
-    <header className="flex justify-center w-full py-4 transition-colors bg-sky-100 text-sky-900 border-b-2 border-[#5ea2df] dark:bg-slate-800 dark:text-slate-100 dark:border-sky-700">
-      <div className="container flex items-center justify-between mx-8 text-lg">
+    <header className="sticky top-0 z-40 w-full transition-colors border-b-2 bg-sky-100 text-sky-900 border-[#5ea2df] dark:bg-slate-800 dark:text-slate-100 dark:border-sky-700">
+      <div className="container flex items-center justify-between gap-4 px-6 py-3 mx-auto">
 
-        <Link to="/" className="text-2xl font-bold">
-          <div className="flex items-center gap-4 py-1">
+        <Link to="/" aria-label="Simetria.Dev, ir para o feed">
+          <div className="flex items-center gap-3">
             <svg
               xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" className="w-11 h-11 text-[#5ea2df] stroke-[2.5]"
+              stroke="currentColor" className="w-9 h-9 shrink-0 text-[#5ea2df] stroke-[2.5]"
             >
               <path strokeLinecap="round" strokeLinejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5" />
             </svg>
 
             <div className="flex flex-col justify-center">
-              <span className="text-2xl font-black tracking-tight leading-tight text-slate-800 dark:text-slate-100">
+              <span className="text-xl font-black leading-tight tracking-tight sm:text-2xl text-slate-800 dark:text-slate-100">
                 Simetria<span className="text-[#5ea2df]">.Dev</span>
               </span>
-              <span className="mt-1 text-xs font-bold leading-none uppercase font-mono tracking-widest text-slate-500 dark:text-slate-400">
+              <span className="hidden mt-1 font-mono text-xs font-bold leading-none tracking-widest uppercase sm:block text-slate-500 dark:text-slate-400">
                 Estudos &amp; Resumos
               </span>
             </div>
           </div>
         </Link>
 
-        <nav className="flex items-center gap-6 text-sm font-semibold tracking-wide uppercase font-sans text-slate-700 dark:text-slate-300">
+        <div className="flex items-center gap-2">
           <BotaoTema />
 
-          <Link to="/" className={link}>Feed</Link>
+          <nav className="items-center hidden gap-6 text-sm font-semibold tracking-wide uppercase md:flex text-slate-700 dark:text-slate-300">
+            {itens}
+          </nav>
 
-          {estaAutenticado ? (
-            <>
-              <Link to="/minhas-postagens" className={link}>Minhas postagens</Link>
-              <Link to="/perfil" className={link}>Perfil</Link>
-              <button onClick={sair} className="font-bold uppercase transition-colors hover:text-red-500">
-                Sair
-              </button>
-            </>
-          ) : (
-            <Link to="/login" className={link}>Entrar</Link>
-          )}
-        </nav>
+          <button
+            type="button"
+            onClick={() => setAberto(!aberto)}
+            aria-label={aberto ? 'Fechar menu' : 'Abrir menu'}
+            aria-expanded={aberto}
+            className="flex items-center justify-center transition-colors rounded-lg md:hidden w-9 h-9 text-slate-600 hover:bg-sky-200 dark:text-slate-300 dark:hover:bg-slate-700"
+          >
+            {aberto ? <X size={22} weight="bold" /> : <List size={22} weight="bold" />}
+          </button>
+        </div>
       </div>
+
+      {aberto && (
+        <nav className="flex flex-col gap-4 px-6 py-5 text-sm font-semibold tracking-wide uppercase border-t md:hidden border-sky-200 text-slate-700 dark:border-slate-700 dark:text-slate-300 animate-surgir">
+          {itens}
+        </nav>
+      )}
     </header>
   )
 }

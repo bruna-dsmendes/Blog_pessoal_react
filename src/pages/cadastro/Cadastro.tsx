@@ -57,22 +57,22 @@ function Cadastro() {
 
   const campo = (temErro = false) =>
     `border-2 rounded p-2.5 outline-none transition-colors ${
-      temErro ? 'border-red-400 focus:border-red-500' : 'border-sky-200 focus:border-[#5ea2df]'
+      temErro ? 'border-red-400 focus:border-red-500' : 'border-sky-200 focus:border-[#5ea2df] dark:bg-slate-800 dark:border-slate-700 dark:text-slate-100'
     }`
 
-  const rotulo = 'text-sm font-semibold text-slate-700'
+  const rotulo = 'text-sm font-semibold text-slate-700 dark:text-slate-300'
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[calc(100vh-180px)]">
 
       <PainelMarca />
 
-      <div className="flex items-center justify-center px-6 py-16">
+      <div className="flex items-center justify-center px-4 py-10 sm:px-6 md:py-16">
         <form className="flex flex-col w-full max-w-sm gap-4" onSubmit={cadastrarNovoUsuario}>
 
           <div>
-            <h1 className="text-4xl font-black tracking-tight text-slate-800">Criar conta</h1>
-            <p className="mt-2 text-slate-500">Leva menos de um minuto.</p>
+            <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-800 dark:text-slate-100">Criar conta</h1>
+            <p className="mt-2 text-slate-500 dark:text-slate-400">Leva menos de um minuto.</p>
           </div>
 
           <div className="flex flex-col gap-1.5">
@@ -163,7 +163,7 @@ function Cadastro() {
             </LinkLegal>.
           </p>
 
-          <p className="text-sm text-center text-slate-500">
+          <p className="text-sm text-center text-slate-500 dark:text-slate-400">
             Já tem conta?{' '}
             <Link to="/login" className="font-bold text-sky-600 hover:underline">
               Entrar

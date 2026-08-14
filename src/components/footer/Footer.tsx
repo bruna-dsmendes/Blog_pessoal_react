@@ -23,7 +23,7 @@ function Footer() {
 
   return (
     <footer className="mt-16 border-t transition-colors bg-sky-50 border-sky-100 dark:bg-slate-800 dark:border-slate-700">
-      <div className="container grid grid-cols-1 gap-10 px-8 py-12 mx-auto md:grid-cols-3">
+      <div className="container grid grid-cols-1 gap-8 px-6 py-10 mx-auto sm:grid-cols-2 md:grid-cols-3 md:gap-10 md:py-12">
 
         <div>
           <div className="flex items-center gap-2">
@@ -91,7 +91,7 @@ function Footer() {
       </div>
 
       <div className="border-t border-sky-100 dark:border-slate-700">
-        <div className="container px-8 py-5 mx-auto text-sm text-center text-slate-500 dark:text-slate-400">
+        <div className="container px-6 py-5 mx-auto text-sm text-center text-slate-500 dark:text-slate-400">
           {ano} · Feito por{' '}
           <Link to="/autor/bruna-mendes" className="font-semibold text-slate-700 hover:text-sky-600 dark:text-slate-200 dark:hover:text-sky-400">
             Bruna Mendes

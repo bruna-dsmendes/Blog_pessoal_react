@@ -53,7 +53,7 @@ function Perfil() {
         }
       />
 
-      <div className="container px-8 mx-auto mt-10">
+      <div className="container px-4 mx-auto mt-8 sm:px-6 md:mt-10">
         {!perfil.bio && (
           <div className="px-5 py-4 mb-8 border rounded-xl border-amber-200 bg-amber-50">
             <p className="text-sm text-amber-900">
@@ -64,12 +64,14 @@ function Perfil() {
           </div>
         )}
 
-        <h2 className="text-xl font-bold text-slate-800">
+        <h2 className="text-xl font-bold text-slate-800 dark:text-slate-100">
           {perfil.artigosPublicados === 0 ? 'Nada publicado ainda' : 'Artigos publicados'}
         </h2>
       </div>
 
-      <ListaPostagens username={perfil.username} />
+      <div className="container px-4 mx-auto sm:px-6">
+        <ListaPostagens username={perfil.username} />
+      </div>
     </>
   )
 }

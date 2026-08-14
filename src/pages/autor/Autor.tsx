@@ -40,8 +40,8 @@ function Autor() {
     <>
       <PerfilCabecalho perfil={perfil} />
 
-      <div className="container px-8 mx-auto mt-10">
-        <h2 className="text-xl font-bold text-slate-800">
+      <div className="container px-4 mx-auto mt-8 sm:px-6 md:mt-10">
+        <h2 className="text-xl font-bold text-slate-800 dark:text-slate-100">
           {perfil.artigosPublicados === 0
             ? 'Ainda não publicou nada'
             : perfil.artigosPublicados === 1
@@ -50,7 +50,9 @@ function Autor() {
         </h2>
       </div>
 
-      <ListaPostagens username={username} />
+      <div className="container px-4 mx-auto sm:px-6">
+        <ListaPostagens username={username} />
+      </div>
     </>
   )
 }

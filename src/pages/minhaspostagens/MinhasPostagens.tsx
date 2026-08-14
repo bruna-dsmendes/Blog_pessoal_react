@@ -96,7 +96,7 @@ function MinhasPostagens() {
   }
 
   return (
-    <div className="container px-8 mx-auto my-10">
+    <div className="container px-4 mx-auto my-8 sm:px-6 md:my-10">
 
       <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
         <h1 className="text-3xl font-black text-slate-800">Minhas postagens</h1>
@@ -136,8 +136,8 @@ function MinhasPostagens() {
               key={postagem.id}
               className="flex flex-col gap-4 p-5 bg-white border rounded-xl border-sky-100"
             >
-              <div className="flex flex-wrap items-center gap-4">
-                <div className="flex-1 min-w-60">
+              <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
+                <div className="flex-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-3">
                     <span className={`px-2 py-0.5 text-xs font-bold uppercase rounded-full ${CORES_STATUS[postagem.status]}`}>
                       {postagem.status}
@@ -157,7 +157,7 @@ function MinhasPostagens() {
                   <p className="text-xs text-slate-400">/{postagem.slug}</p>
                 </div>
 
-                <div className="flex items-center gap-1">
+                <div className="flex flex-wrap items-center gap-1">
                   <BotaoAcao rotulo="Ver" icone={Eye} para={`/artigo/${postagem.slug}`} />
                   <BotaoAcao rotulo="Editar" icone={PencilSimple} para={`/postagens/${postagem.id}/editar`} />
 
