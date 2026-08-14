@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { RiseLoader } from 'react-spinners'
 import type Pagina from '../../../models/Pagina'
 import type { PostagemResumo } from '../../../models/Postagem'
-import { feed, porAutor, porTag } from '../../../services/postagemService'
+import { buscar, feed, porAutor, porTag } from '../../../services/postagemService'
 import { mensagemDeErro } from '../../../services/api'
 import { ToastAlerta } from '../../../utils/ToastAlerta'
 import CardPostagem from '../cardpostagem/CardPostagem'
@@ -12,9 +12,11 @@ interface ListaPostagensProps {
   slugTag?: string
   /** Quando presente, lista só os artigos publicados desse autor. */
   username?: string
+  /** Quando presente, lista só o que casa com o termo. */
+  termo?: string
 }
 
-function ListaPostagens({ slugTag, username }: ListaPostagensProps) {
+function ListaPostagens({ slugTag, username, termo }: ListaPostagensProps) {
 
   const [pagina, setPagina] = useState<Pagina<PostagemResumo> | null>(null)
   const [numero, setNumero] = useState(0)
@@ -24,7 +26,9 @@ function ListaPostagens({ slugTag, username }: ListaPostagensProps) {
     setIsLoading(true)
 
     try {
-      if (username) {
+      if (termo) {
+        setPagina(await buscar(termo, numero))
+      } else if (username) {
         setPagina(await porAutor(username, numero))
       } else if (slugTag) {
         setPagina(await porTag(slugTag, numero))
@@ -36,12 +40,12 @@ function ListaPostagens({ slugTag, username }: ListaPostagensProps) {
     } finally {
       setIsLoading(false)
     }
-  }, [slugTag, username, numero])
+  }, [slugTag, username, termo, numero])
 
   useEffect(() => { carregar() }, [carregar])
 
   // Trocar de filtro precisa voltar para a primeira página.
-  useEffect(() => { setNumero(0) }, [slugTag, username])
+  useEffect(() => { setNumero(0) }, [slugTag, username, termo])
 
   if (isLoading && !pagina) {
     return (
@@ -54,13 +58,15 @@ function ListaPostagens({ slugTag, username }: ListaPostagensProps) {
   const postagens = pagina?.conteudo ?? []
 
   return (
-    <section className="container mx-auto px-8 my-8">
+    <section className="my-6 md:my-8">
       {postagens.length === 0 ? (
         <p className="my-16 text-center text-slate-500 dark:text-slate-400">
-          Nenhuma postagem publicada por aqui ainda.
+          {termo
+            ? `Nada encontrado para "${termo}".`
+            : 'Nenhuma postagem publicada por aqui ainda.'}
         </p>
       ) : (
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="flex flex-col gap-4">
           {postagens.map((postagem) => (
             <CardPostagem key={postagem.id} postagem={postagem} />
           ))}
